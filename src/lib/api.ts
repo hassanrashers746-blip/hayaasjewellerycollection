@@ -1,4 +1,4 @@
-import supabase from './supabase';
+import supabase, { isSupabaseConfigured } from './supabase';
 
 const SESSION_KEY = 'hayaas_guest_session';
 
@@ -19,6 +19,10 @@ export async function apiFetch<T = unknown>(
   url: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (!isSupabaseConfigured) {
+    throw new Error('Store services are not configured yet.');
+  }
+
   const {
     data: { session },
   } = await supabase.auth.getSession();

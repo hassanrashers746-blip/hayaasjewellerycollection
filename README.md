@@ -19,6 +19,8 @@ Set these in `.env.local` for local development and in the Vercel project's Envi
 | --- | --- |
 | `VITE_SUPABASE_URL` | Supabase URL used by the browser client |
 | `VITE_SUPABASE_ANON_KEY` | Supabase public anonymous key |
+| `VITE_GOOGLE_CLIENT_ID` | Optional Google sign-in client ID |
+| `VITE_GOOGLE_AUTH_PROXY` | Optional Google sign-in callback URL |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase URL used by serverless API functions |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase service role key; never expose or commit it |
 | `FULLSTACK_PROJECT_REF` | Optional database restore integration project reference |
