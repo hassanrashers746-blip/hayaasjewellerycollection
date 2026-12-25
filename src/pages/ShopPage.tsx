@@ -81,9 +81,9 @@ export function ShopPage() {
         const data = await apiFetch<Product[]>(`/api/catalog?${params.toString()}`);
         const productData = asArray<Product>(data);
         setProducts(productData.length ? productData : fallbackProducts);
-      } catch (err) {
+      } catch {
         setProducts(fallbackProducts);
-        setError((err as Error).message || 'Could not load jewellery catalogue.');
+        setError('Showing our curated preview collection; contact Instagram for live availability.');
       } finally {
         setLoading(false);
       }

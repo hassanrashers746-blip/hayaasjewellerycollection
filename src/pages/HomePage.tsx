@@ -275,23 +275,19 @@ export function HomePage() {
                 </div>
               ))}
             </div>
-          ) : loadError ? (
-            <div className="max-w-lg mx-auto py-12 px-6 text-center bg-[#FAF7F2] border border-[#E6DDD0]">
-              <p className="font-serif text-2xl text-[#252525]">Collection temporarily unavailable</p>
-              <p className="text-xs text-[#6A6258] mt-2">{loadError}</p>
-              <button
-                onClick={loadHome}
-                className="mt-5 px-6 py-2.5 bg-[#252525] text-[#F4EFE7] text-[10px] uppercase tracking-[0.2em] hover:bg-[#A58B68] transition-colors"
-              >
-                Try Again
-              </button>
-            </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-              {featured.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              {loadError && (
+                <p className="mb-5 text-center text-xs text-[#6A6258]">
+                  Showing our curated preview collection. Contact Instagram for current availability.
+                </p>
+              )}
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                {featured.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </>
           )}
 
           <div className="mt-12 text-center">
